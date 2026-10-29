@@ -25,7 +25,7 @@ Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlist
 ### Primary
 
 - [x] Project setup (uv)
-- [ ] Target parsing (ip / ip:port / host)
+- [x] Target parsing (ip / ip:port / host)
 - [ ] One internal format for all results (hosts, services, pages, findings)
 - [ ] External tool runner (skip + warn if one's missing)
 - [ ] nmap (port scan + versions)
