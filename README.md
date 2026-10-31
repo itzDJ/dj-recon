@@ -26,9 +26,9 @@ Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlist
 
 - [x] Project setup (uv)
 - [x] Target parsing (ip / ip:port / host)
-- [ ] One internal format for all results (hosts, services, pages, findings)
-- [ ] External tool runner (skip + warn if one's missing)
+- [x] External tool runner (skip + warn if one's missing)
 - [ ] nmap (port scan + versions)
+- [ ] One internal format for all results (hosts, services, pages, findings)
 - [ ] httpx (web probe: status, title, web server + tech stack, redirects)
 - [ ] Crawler (follow same-site links to map pages, forms, scripts, comments)
 - [ ] ffuf (dir discovery)
