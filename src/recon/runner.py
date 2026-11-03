@@ -3,7 +3,8 @@ import subprocess
 import sys
 
 
-def run(args):
+# NOTE: type hint used on run function since the definition feature in neovim's lsp wasn't working in other files
+def run(args) -> str | None:
     """run an external tool, return its output (or None if it isn't installed)
 
     args is the command as a list of strings. e.g., ["nmap", "-p-", "10.10.10.10"]

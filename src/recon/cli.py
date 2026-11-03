@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from recon.nmap import scan
 from recon.target import parse_target
 
 
@@ -30,8 +31,8 @@ def main():
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
 
-    # TODO: scan the target
-    print(target)
+    for service in scan(target.host):
+        print(service)
 
 
 if __name__ == "__main__":
