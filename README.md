@@ -36,6 +36,7 @@ Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlist
 
 ### Possible TODOs
 
-- Replace httpx and ffuf with my own code (fewer external tools; nmap stays)
-- Subdomain enumeration (find other subdomains of a hostname target)
-- Sudo detection / no sudo fallback (warn + add -Pn when run without root)
+- [ ] Unit tests
+- [ ] Replace httpx and ffuf with my own code (fewer external tools; nmap stays)
+- [ ] Subdomain enumeration (find other subdomains of a hostname target)
+- [ ] Sudo detection / no sudo fallback (warn + add -Pn when run without root)
