@@ -5,12 +5,21 @@ Command-line tool that scans a networked device for open services and hidden web
 ## Usage
 
 ```
-sudo recon 10.10.10.10
-sudo recon 10.10.10.10:8080
-sudo recon example.com
+uv run recon 10.10.10.10
+uv run recon 10.10.10.10:8080
+uv run recon example.com
 ```
 
-NOTE: sudo allows nmap to inherit root for faster and more accurate scanning
+Optionally use sudo for faster and more accurate nmap scans
+
+## Requirements
+
+- [uv](https://docs.astral.sh/uv/)
+- [nmap](https://nmap.org/)
+- [httpx](https://github.com/projectdiscovery/httpx)
+- [ffuf](https://github.com/ffuf/ffuf)
+
+Missing tools are skipped with a warning.
 
 ## What it does
 
@@ -24,15 +33,15 @@ Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlist
 - [x] Target parsing (ip / ip:port / host)
 - [x] External tool runner (skip + warn if one's missing)
 - [x] nmap (port scan + versions)
-- [ ] Optional --vuln flag (nmap vuln scripts)
 - [x] Shared data model for results (grows per stage)
 - [ ] httpx (web probe: status, title, web server + tech stack, redirects)
 - [ ] Crawler (follow same-site links to map pages, forms, scripts, comments)
 - [ ] ffuf (dir discovery)
 - [ ] Find or fetch wordlists
 - [ ] Colored output, saved to a file per run
+- [ ] Optional --vuln flag (nmap vuln scripts)
 - [ ] Ranking rules
-- [ ] Chain stages together
+- [ ] Check each tool runs cleanly into the next
 
 ### Possible TODOs
 
