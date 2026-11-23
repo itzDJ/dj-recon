@@ -2,9 +2,18 @@ from recon.models import Service
 from recon.runner import run
 
 
-def scan(host):
-    """run nmap -sV on the host and return a list of open services"""
-    output = run(["nmap", "-sV", "-T4", host])
+def scan(host, port=None):
+    """
+    run nmap -sV -T4 on the host and return a list of open services
+
+    nmap default ports if none specified
+    """
+    args = ["nmap", "-sV", "-T4"]
+    if port:
+        args += ["-p", str(port)]
+    args.append(host)
+
+    output = run(args)
     if output is None:
         return []
 

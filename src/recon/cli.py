@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from recon.httpx import probe
 from recon.nmap import scan
 from recon.target import parse_target
 
@@ -31,8 +32,12 @@ def main():
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
 
-    for service in scan(target.host):
+    services = scan(target.host, target.port)
+    for service in services:
         print(service)
+
+    for web in probe(target.host, services):
+        print(web)
 
 
 if __name__ == "__main__":

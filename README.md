@@ -21,6 +21,8 @@ Optionally use sudo for faster and more accurate nmap scans
 
 Missing tools are skipped with a warning.
 
+Tested on macOS; should work on Linux with the required tools installed.
+
 ## What it does
 
 Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlists if they're missing). Pulls everything into one format and ranks what's worth a look.
@@ -34,10 +36,10 @@ Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlist
 - [x] External tool runner (skip + warn if one's missing)
 - [x] nmap (port scan + versions)
 - [x] Shared data model for results (grows per stage)
-- [ ] httpx (web probe: status, title, web server + tech stack, redirects)
+- [x] httpx (web probe: status, title, web server + tech stack)
 - [ ] Crawler (follow same-site links to map pages, forms, scripts, comments)
-- [ ] ffuf (dir discovery)
 - [ ] Find or fetch wordlists
+- [ ] ffuf (dir discovery)
 - [ ] Colored output, saved to a file per run
 - [ ] Optional --vuln flag (nmap vuln scripts)
 - [ ] Ranking rules
