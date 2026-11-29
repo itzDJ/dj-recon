@@ -17,6 +17,7 @@ Optionally use sudo for faster and more accurate nmap scans
 - [uv](https://docs.astral.sh/uv/)
 - [nmap](https://nmap.org/)
 - [httpx](https://github.com/projectdiscovery/httpx)
+- [katana](https://github.com/projectdiscovery/katana)
 - [ffuf](https://github.com/ffuf/ffuf)
 
 Missing tools are skipped with a warning.
@@ -25,7 +26,7 @@ Tested on macOS; should work on Linux with the required tools installed.
 
 ## What it does
 
-Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlists if they're missing). Pulls everything into one format and ranks what's worth a look.
+Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site (katana), and finds hidden paths (ffuf, grabbing wordlists if they're missing). Pulls everything into one format and ranks what's worth a look.
 
 ## Roadmap
 
@@ -34,20 +35,19 @@ Chains nmap and httpx, crawls the site itself, and feeds ffuf (grabbing wordlist
 - [x] Project setup (uv)
 - [x] Target parsing (ip / ip:port / host)
 - [x] External tool runner (skip + warn if one's missing)
-- [x] nmap (port scan + versions)
+- [x] Port scan (nmap: open ports + versions)
 - [x] Shared data model for results (grows per stage)
-- [x] httpx (web probe: status, title, web server + tech stack)
-- [ ] Crawler (follow same-site links to map pages, forms, scripts, comments)
+- [x] Web probe (httpx: status, title, web server + tech stack)
+- [x] Crawler (katana: same-site pages, JS endpoints, robots.txt, sitemap.xml)
 - [ ] Find or fetch wordlists
-- [ ] ffuf (dir discovery)
-- [ ] Colored output, saved to a file per run
-- [ ] Optional --vuln flag (nmap vuln scripts)
+- [ ] Dir discovery (ffuf)
 - [ ] Ranking rules
+- [ ] Colored output, saved to a file per run
 - [ ] Check each tool runs cleanly into the next
 
 ### Possible TODOs
 
-- [ ] Unit tests
-- [ ] Replace httpx and ffuf with my own code (fewer external tools; nmap stays)
-- [ ] Subdomain enumeration (find other subdomains of a hostname target)
+- [ ] Optional --vuln flag (nmap: vuln scripts)
 - [ ] Sudo detection / no sudo fallback (warn + add -Pn when run without root)
+- [ ] Subdomain enumeration (find other subdomains of a hostname target)
+- [ ] Unit tests

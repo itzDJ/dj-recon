@@ -13,4 +13,6 @@ def run(args) -> str | None:
     if shutil.which(tool) is None:
         print(f"warning: {tool} not found, skipping", file=sys.stderr)
         return None
-    return subprocess.run(args, capture_output=True, text=True, check=False).stdout
+    return subprocess.run(
+        args, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=False
+    ).stdout
