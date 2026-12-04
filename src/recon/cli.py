@@ -5,13 +5,14 @@ from recon.httpx import probe
 from recon.katana import crawl
 from recon.nmap import scan
 from recon.target import parse_target
+from recon.wordlists import find_wordlist
 
 
 def main():
     parser = argparse.ArgumentParser(
         prog="recon",
         description="Scan a target for open services and hidden web content.",
-        usage="%(prog)s target",
+        usage="%(prog)s [-w WORDLIST] target",
         formatter_class=argparse.RawTextHelpFormatter,
     )
     # fmt comments below prevent ruff from formatting that block
@@ -25,13 +26,20 @@ def main():
         ),
     )
     # fmt: on
+    parser.add_argument(
+        "-w",
+        "--wordlist",
+        help="wordlist for ffuf (default: SecLists common.txt, downloaded if missing)",
+    )
     args = parser.parse_args()
 
     try:
         target = parse_target(args.target)
-    except ValueError as e:
+        wordlist = find_wordlist(args.wordlist)
+    except (ValueError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
+    print(wordlist)
 
     services = scan(target.host, target.port)
     for service in services:
