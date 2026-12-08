@@ -1,0 +1,38 @@
+import json
+
+from recon.models import FoundPath
+from recon.runner import run
+
+
+def fuzz(url, wordlist):
+    """brute force paths on the site with ffuf and return the ones that exist"""
+    # fmt: off
+    output = run(
+        [
+            "ffuf",
+            "-u", f"{url}/FUZZ",  # ffuf swaps FUZZ for each word in the list
+            "-w", str(wordlist),
+            "-ac",  # filter out fake "not found" pages that return 200
+            "-json",  # print each found path as one line of json
+            "-maxtime", "300",  # give up after 5 minutes
+        ]
+    )
+    # fmt: on
+    if not output:
+        return []
+
+    results = []
+    for line in output.splitlines():
+        # if ffuf errors it prints its help text here too, so only read the json lines
+        if not line.startswith("{"):
+            continue
+        data = json.loads(line)
+        results.append(
+            FoundPath(
+                data["url"],
+                data["status"],
+                data["length"],  # response size in bytes, helps spot duplicates
+                data.get("redirectlocation", ""),  # where a 301/302 points, else ""
+            )
+        )
+    return results

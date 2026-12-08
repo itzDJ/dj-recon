@@ -40,7 +40,7 @@ Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site 
 - [x] Web probe (httpx: status, title, web server + tech stack)
 - [x] Crawler (katana: same-site pages, JS endpoints, robots.txt, sitemap.xml)
 - [x] Find or fetch wordlists
-- [ ] Dir discovery (ffuf)
+- [x] Dir discovery (ffuf)
 - [ ] Ranking rules
 - [ ] Colored output, saved to a file per run
 - [ ] Check each tool runs cleanly into the next
@@ -48,6 +48,7 @@ Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site 
 ### Possible TODOs
 
 - [ ] Feed crawled paths to ffuf (build an extra wordlist from the site's own URLs + fuzz inside dirs the crawler found)
+- [ ] Try .php extensions in ffuf when httpx detects PHP
 - [ ] Sudo detection / no sudo fallback (warn + add -Pn when run without root)
 - [ ] Optional --vuln flag (nmap: vuln scripts)
 - [ ] Subdomain enumeration (find other subdomains of a hostname target)

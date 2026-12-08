@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from recon.ffuf import fuzz
 from recon.httpx import probe
 from recon.katana import crawl
 from recon.nmap import scan
@@ -39,7 +40,6 @@ def main():
     except (ValueError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
-    print(wordlist)
 
     services = scan(target.host, target.port)
     for service in services:
@@ -52,6 +52,11 @@ def main():
     for web in webs:
         for url in crawl(web.url):
             print(url)
+
+    if wordlist:
+        for web in webs:
+            for found in fuzz(web.url, wordlist):
+                print(found)
 
 
 if __name__ == "__main__":

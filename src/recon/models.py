@@ -23,3 +23,13 @@ class Web:
     title: str = ""
     server: str = ""
     tech: list[str] = field(default_factory=list)  # dataclasses don't allow = []
+
+
+@dataclass
+class FoundPath:
+    """a path ffuf found"""
+
+    url: str
+    status: int
+    size: int
+    redirect: str = ""
