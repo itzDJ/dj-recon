@@ -62,28 +62,41 @@ def main():
                 f"{service.port}/{service.protocol} | {service.name} | {service.version}",
                 log,
             )
+        if not services:
+            print_result("no open ports found", log)
 
-        print_header("web probe (httpx)", log)
-        webs = probe(target.host, services)
-        for web in webs:
-            print_result(
-                f"{web.status} | {web.url} | {web.title} | {', '.join(web.tech)}", log
-            )
-
-        print_header("sitemap (katana)", log)
-        for web in webs:
-            for url in crawl(web.url):
-                print_result(url, log)
-
-        if wordlist:
-            print_header("dir discovery (ffuf)", log)
+        # skip httpx if nmap finds no open ports
+        webs = []
+        if services:
+            print_header("web probe (httpx)", log)
+            webs = probe(target.host, services)
             for web in webs:
-                # sort by status so 200s come first and 500s last
-                for found in sorted(fuzz(web.url, wordlist), key=lambda f: f.status):
-                    line = f"{found.status} | {found.url} | {found.size} bytes"
-                    if found.redirect:
-                        line += f" | redirect: {found.redirect}"
-                    print_result(line, log)
+                print_result(
+                    f"{web.status} | {web.url} | {web.title} | {', '.join(web.tech)}",
+                    log,
+                )
+            # if httpx runs but returns no web ports
+            if not webs and shutil.which("httpx"):
+                print_result("no web ports found", log)
+
+        # skip katana and ffuf if httpx finds no web ports
+        if webs:
+            print_header("sitemap (katana)", log)
+            for web in webs:
+                for url in crawl(web.url):
+                    print_result(url, log)
+
+            if wordlist:
+                print_header("dir discovery (ffuf)", log)
+                for web in webs:
+                    # sort by status so 200s come first and 500s last
+                    for found in sorted(
+                        fuzz(web.url, wordlist), key=lambda f: f.status
+                    ):
+                        line = f"{found.status} | {found.url} | {found.size} bytes"
+                        if found.redirect:
+                            line += f" | redirect: {found.redirect}"
+                        print_result(line, log)
 
     print(f"\nsaved to {log.name}")
 
