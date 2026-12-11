@@ -52,40 +52,39 @@ def main():
 
     date = datetime.now().strftime("%Y-%m-%d-%H%M")  # e.g., 2026-12-10-1830
     name = f"{target.host}_{target.port}" if target.port else target.host
-    log = open(Path.home() / f"recon-{name}-{date}.txt", "w")
-    print_banner(log)
+    with open(Path.home() / f"recon-{name}-{date}.txt", "w") as log:
+        print_banner(log)
 
-    print_header("port scan (nmap)", log)
-    services = scan(target.host, target.port)
-    for service in services:
-        print_result(
-            f"{service.port}/{service.protocol} | {service.name} | {service.version}",
-            log,
-        )
+        print_header("port scan (nmap)", log)
+        services = scan(target.host, target.port)
+        for service in services:
+            print_result(
+                f"{service.port}/{service.protocol} | {service.name} | {service.version}",
+                log,
+            )
 
-    print_header("web probe (httpx)", log)
-    webs = probe(target.host, services)
-    for web in webs:
-        print_result(
-            f"{web.status} | {web.url} | {web.title} | {', '.join(web.tech)}", log
-        )
-
-    print_header("sitemap (katana)", log)
-    for web in webs:
-        for url in crawl(web.url):
-            print_result(url, log)
-
-    if wordlist:
-        print_header("dir discovery (ffuf)", log)
+        print_header("web probe (httpx)", log)
+        webs = probe(target.host, services)
         for web in webs:
-            # sort by status so 200s come first and 500s last
-            for found in sorted(fuzz(web.url, wordlist), key=lambda f: f.status):
-                line = f"{found.status} | {found.url} | {found.size} bytes"
-                if found.redirect:
-                    line += f" | redirect: {found.redirect}"
-                print_result(line, log)
+            print_result(
+                f"{web.status} | {web.url} | {web.title} | {', '.join(web.tech)}", log
+            )
 
-    log.close()
+        print_header("sitemap (katana)", log)
+        for web in webs:
+            for url in crawl(web.url):
+                print_result(url, log)
+
+        if wordlist:
+            print_header("dir discovery (ffuf)", log)
+            for web in webs:
+                # sort by status so 200s come first and 500s last
+                for found in sorted(fuzz(web.url, wordlist), key=lambda f: f.status):
+                    line = f"{found.status} | {found.url} | {found.size} bytes"
+                    if found.redirect:
+                        line += f" | redirect: {found.redirect}"
+                    print_result(line, log)
+
     print(f"\nsaved to {log.name}")
 
 
