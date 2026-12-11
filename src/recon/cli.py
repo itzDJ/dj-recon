@@ -1,10 +1,13 @@
 import argparse
 import sys
+from datetime import datetime
+from pathlib import Path
 
 from recon.ffuf import fuzz
 from recon.httpx import probe
 from recon.katana import crawl
 from recon.nmap import scan
+from recon.output import print_banner, print_header, print_result
 from recon.target import parse_target
 from recon.wordlists import find_wordlist
 
@@ -13,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(
         prog="recon",
         description="Scan a target for open services and hidden web content.",
-        usage="%(prog)s [-w WORDLIST] target",
+        usage="%(prog)s target [-w WORDLIST]",
         formatter_class=argparse.RawTextHelpFormatter,
     )
     # fmt comments below prevent ruff from formatting that block
@@ -41,22 +44,43 @@ def main():
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
 
+    date = datetime.now().strftime("%Y-%m-%d-%H%M")  # e.g., 2026-12-10-1830
+    name = f"{target.host}_{target.port}" if target.port else target.host
+    log = open(Path.home() / f"recon-{name}-{date}.txt", "w")
+    print_banner(log)
+
+    print_header("port scan (nmap)", log)
     services = scan(target.host, target.port)
     for service in services:
-        print(service)
+        print_result(
+            f"{service.port}/{service.protocol} | {service.name} | {service.version}",
+            log,
+        )
 
+    print_header("web probe (httpx)", log)
     webs = probe(target.host, services)
     for web in webs:
-        print(web)
+        print_result(
+            f"{web.status} | {web.url} | {web.title} | {', '.join(web.tech)}", log
+        )
 
+    print_header("sitemap (katana)", log)
     for web in webs:
         for url in crawl(web.url):
-            print(url)
+            print_result(url, log)
 
     if wordlist:
+        print_header("dir discovery (ffuf)", log)
         for web in webs:
-            for found in fuzz(web.url, wordlist):
-                print(found)
+            # sort by status so 200s come first and 500s last
+            for found in sorted(fuzz(web.url, wordlist), key=lambda f: f.status):
+                line = f"{found.status} | {found.url} | {found.size} bytes"
+                if found.redirect:
+                    line += f" | redirect: {found.redirect}"
+                print_result(line, log)
+
+    log.close()
+    print(f"\nsaved to {log.name}")
 
 
 if __name__ == "__main__":

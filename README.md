@@ -8,17 +8,20 @@ Command-line tool that scans a networked device for open services and hidden web
 uv run recon 10.10.10.10
 uv run recon 10.10.10.10:8080
 uv run recon example.com
+uv run recon 10.10.10.10 -w /path/to/wordlist.txt
 ```
+
+`-w` picks the ffuf wordlist (default: SecLists `Discovery/Web-Content/common.txt`, downloaded if missing)
 
 Optionally use sudo for faster and more accurate nmap scans
 
 ## Requirements
 
-- [uv](https://docs.astral.sh/uv/)
-- [nmap](https://nmap.org/)
-- [httpx](https://github.com/projectdiscovery/httpx)
-- [katana](https://github.com/projectdiscovery/katana)
-- [ffuf](https://github.com/ffuf/ffuf)
+- [uv](https://docs.astral.sh/uv/) (required)
+- [nmap](https://nmap.org/) (required)
+- [httpx](https://github.com/projectdiscovery/httpx) (optional, needed for katana + ffuf)
+- [katana](https://github.com/projectdiscovery/katana) (optional)
+- [ffuf](https://github.com/ffuf/ffuf) (optional)
 
 Missing tools are skipped with a warning.
 
@@ -26,7 +29,7 @@ Tested on macOS; should work on Linux with the required tools installed.
 
 ## What it does
 
-Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site (katana), and finds hidden paths (ffuf, grabbing wordlists if they're missing). Pulls everything into one format and ranks what's worth a look.
+Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site (katana), and finds hidden paths (ffuf, auto-downloading a small wordlist if none is given or found). Highlights what's worth a look and saves each run to `~/recon-<target>-<date>.txt`.
 
 ## Roadmap
 
@@ -41,14 +44,13 @@ Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site 
 - [x] Crawler (katana: same-site pages, JS endpoints, robots.txt, sitemap.xml)
 - [x] Find or fetch wordlists
 - [x] Dir discovery (ffuf)
-- [ ] Ranking rules
-- [ ] Colored output, saved to a file per run
+- [x] Highlight findings by severity (colored output), saved to a file per run
+- [ ] Try .php extensions in ffuf when httpx detects PHP
 - [ ] Check each tool runs cleanly into the next
 
 ### Possible TODOs
 
 - [ ] Feed crawled paths to ffuf (build an extra wordlist from the site's own URLs + fuzz inside dirs the crawler found)
-- [ ] Try .php extensions in ffuf when httpx detects PHP
 - [ ] Sudo detection / no sudo fallback (warn + add -Pn when run without root)
 - [ ] Optional --vuln flag (nmap: vuln scripts)
 - [ ] Subdomain enumeration (find other subdomains of a hostname target)
