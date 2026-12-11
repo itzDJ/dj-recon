@@ -1,4 +1,5 @@
 import argparse
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -36,6 +37,11 @@ def main():
         help="wordlist for ffuf (default: SecLists common.txt, downloaded if missing)",
     )
     args = parser.parse_args()
+
+    # the other tools all need nmap's results
+    if shutil.which("nmap") is None:
+        print("error: nmap is required", file=sys.stderr)
+        sys.exit(1)
 
     try:
         target = parse_target(args.target)
