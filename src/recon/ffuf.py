@@ -4,20 +4,21 @@ from recon.models import FoundPath
 from recon.runner import run
 
 
-def fuzz(url, wordlist):
+def fuzz(url, wordlist, php=False):
     """brute force paths on the site with ffuf and return the ones that exist"""
     # fmt: off
-    output = run(
-        [
-            "ffuf",
-            "-u", f"{url}/FUZZ",  # ffuf swaps FUZZ for each word in the list
-            "-w", str(wordlist),
-            "-ac",  # filter out fake "not found" pages that return 200
-            "-json",  # print each found path as one line of json
-            "-maxtime", "300",  # give up after 5 minutes
-        ]
-    )
+    command = [
+        "ffuf",
+        "-u", f"{url}/FUZZ",  # ffuf swaps FUZZ for each word in the list
+        "-w", str(wordlist),
+        "-ac",  # filter out fake "not found" pages that return 200
+        "-json",  # print each found path as one line of json
+        "-maxtime", "300",  # give up after 5 minutes
+    ]
     # fmt: on
+    if php:
+        command += ["-e", ".php"]  # also try word.php, plain word is still tried
+    output = run(command)
     if not output:
         return []
 

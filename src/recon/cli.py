@@ -89,9 +89,10 @@ def main():
             if wordlist:
                 print_header("dir discovery (ffuf)", log)
                 for web in webs:
+                    php = any(t.startswith("PHP") for t in web.tech)
                     # sort by status so 200s come first and 500s last
                     for found in sorted(
-                        fuzz(web.url, wordlist), key=lambda f: f.status
+                        fuzz(web.url, wordlist, php), key=lambda f: f.status
                     ):
                         line = f"{found.status} | {found.url} | {found.size} bytes"
                         if found.redirect:

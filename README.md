@@ -45,7 +45,7 @@ Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site 
 - [x] Find or fetch wordlists
 - [x] Dir discovery (ffuf)
 - [x] Highlight findings by severity (colored output), saved to a file per run
-- [ ] Try .php extensions in ffuf when httpx detects PHP
+- [x] Try .php extensions in ffuf when httpx detects PHP
 - [ ] Check each tool runs cleanly into the next
 
 ### Possible TODOs
