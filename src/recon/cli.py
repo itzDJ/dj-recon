@@ -58,10 +58,13 @@ def main():
         print_header("port scan (nmap)", log)
         services = scan(target.host, target.port)
         for service in services:
-            print_result(
-                f"{service.port}/{service.protocol} | {service.name} | {service.version}",
-                log,
-            )
+            fields = [
+                f"{service.port}/{service.protocol}",
+                service.name,
+                service.version,
+            ]
+            # skip empty fields so there are no stray " | "
+            print_result(" | ".join(f for f in fields if f), log)
         if not services:
             print_result("no open ports found", log)
 
@@ -71,10 +74,8 @@ def main():
             print_header("web probe (httpx)", log)
             webs = probe(target.host, services)
             for web in webs:
-                print_result(
-                    f"{web.status} | {web.url} | {web.title} | {', '.join(web.tech)}",
-                    log,
-                )
+                fields = [str(web.status), web.url, web.title, ", ".join(web.tech)]
+                print_result(" | ".join(f for f in fields if f), log)
             # if httpx runs but returns no web ports
             if not webs and shutil.which("httpx"):
                 print_result("no web ports found", log)

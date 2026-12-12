@@ -23,11 +23,16 @@ def fuzz(url, wordlist, php=False):
         return []
 
     results = []
+    seen = set()
     for line in output.splitlines():
         # if ffuf errors it prints its help text here too, so only read the json lines
         if not line.startswith("{"):
             continue
         data = json.loads(line)
+        # -e .php can try the same url twice (index + .php and index.php)
+        if data["url"] in seen:
+            continue
+        seen.add(data["url"])
         results.append(
             FoundPath(
                 data["url"],

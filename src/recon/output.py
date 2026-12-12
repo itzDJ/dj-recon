@@ -13,13 +13,14 @@ BANNER = r"""
 """
 
 HIGH = [
-    ".git",
+    ".git/",  # .git/HEAD, .git/config (not .gitignore)
     ".env",
     ".bak",
     ".sql",
     ".zip",
     "backup",
     "passwd",
+    "phpinfo",
     "phpmyadmin",
     "telnet",
 ]

@@ -26,7 +26,9 @@ def crawl(url):
     if not output:
         return []
 
-    host = urlparse(url).hostname
+    host = urlparse(url).netloc
     # using set comprehension below instead of a list to drop duplicates
-    urls = {line for line in output.splitlines() if urlparse(line).hostname == host}
+    urls = {line for line in output.splitlines() if urlparse(line).netloc == host}
+    # drop template placeholders like {{href}} that katana pulls out of JS
+    urls = {url for url in urls if "%7B" not in url}
     return sorted(urls)
