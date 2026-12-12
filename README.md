@@ -15,6 +15,16 @@ uv run recon 10.10.10.10 -w /path/to/wordlist.txt
 
 Optionally use sudo for faster and more accurate nmap scans
 
+## Examples
+
+DVWA:
+
+![dj-recon run against DVWA](docs/dvwa.png)
+
+OWASP Juice Shop:
+
+![dj-recon run against OWASP Juice Shop](docs/juiceshop.png)
+
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) (required)
@@ -46,7 +56,7 @@ Scans ports (nmap), checks which ones serve web pages (httpx), crawls each site 
 - [x] Dir discovery (ffuf)
 - [x] Highlight findings by severity (colored output), saved to a file per run
 - [x] Try .php extensions in ffuf when httpx detects PHP
-- [ ] Check each tool runs cleanly into the next
+- [x] Check each tool runs cleanly into the next
 
 ### Possible TODOs
 
